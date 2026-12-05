@@ -81,7 +81,7 @@ When installing the locally built wheel in a fresh Python 3.12+ environment, als
 
 ### Example Usage
 
-The example scripts under `examples/` connect to a live UID2 operator (they default to `Uid2ClientFactory` / `Uid2PublisherClient`; for EUID, switch to `EuidClientFactory` in the script). Because these scripts read credentials from positional CLI arguments (`sys.argv`), pass non-production/test credentials (and consider disabling shell history or passing variables rather than literals). With the virtual environment activated, run individual examples directly:
+The example scripts under `examples/` connect to a live UID2 operator (`sample_client.py`, `sample_auto_refresh.py`, and `sample_sharing.py` default to `Uid2ClientFactory` — switch those three to `EuidClientFactory` for EUID; `sample_token_generate_refresh.py` uses `Uid2PublisherClient`). Because these scripts read credentials from positional CLI arguments (`sys.argv`), pass non-production/test credentials (and consider disabling shell history or passing variables rather than literals). With the virtual environment activated, run individual examples directly:
 
 ```bash
 python3 examples/sample_client.py "$BASE_URL" "$AUTH_KEY" "$SECRET_KEY" "$AD_TOKEN"
