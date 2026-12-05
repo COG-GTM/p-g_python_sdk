@@ -30,8 +30,8 @@ sudo apt-get update && sudo apt-get install -y python3 python3-venv
 Install the published SDK from PyPI inside a virtual environment (recommended, and required on PEP 668 systems such as Ubuntu 24.04):
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
+python3 -m venv ~/.venv-uid2
+source ~/.venv-uid2/bin/activate
 pip install uid2-client
 ```
 
@@ -45,11 +45,11 @@ For documentation on usage, see the [UID2 SDK for Python Reference Guide](https:
 
 ### Setup
 
-Create a virtual environment and install the SDK in editable mode. Install `"setuptools<81"` alongside it because `uid2_client/request_response_util.py` imports `pkg_resources` at runtime (which is not bundled in Python 3.12+ venvs and was removed in `setuptools >= 81`):
+Create a virtual environment (outside the repository checkout, since `.gitignore` does not ignore local venv directories) and install the SDK in editable mode. Install `"setuptools<81"` alongside it because `uid2_client/request_response_util.py` imports `pkg_resources` at runtime (which is not bundled in Python 3.12+ venvs and was removed in `setuptools >= 81`):
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
+python3 -m venv ~/.venv-uid2
+source ~/.venv-uid2/bin/activate
 pip install -e . "setuptools<81"
 ```
 
@@ -77,11 +77,11 @@ Build a distribution wheel into `dist/`:
 pip wheel --no-deps -w dist .
 ```
 
-When installing the locally built wheel in a fresh Python 3.12+ environment, also install `"setuptools<81"` (required by `pkg_resources` in `uid2_client/request_response_util.py`).
+When installing the locally built wheel in a fresh environment (any Python version, since `setuptools >= 81` removed `pkg_resources`), also install `"setuptools<81"` (required by `pkg_resources` in `uid2_client/request_response_util.py`).
 
 ### Example Usage
 
-The example scripts under `examples/` connect to a live UID2 operator (`sample_client.py`, `sample_auto_refresh.py`, and `sample_sharing.py` default to `Uid2ClientFactory` — switch those three to `EuidClientFactory` for EUID; `sample_token_generate_refresh.py` uses `Uid2PublisherClient`). Because these scripts read credentials from positional CLI arguments (`sys.argv`), pass non-production/test credentials (and consider disabling shell history or passing variables rather than literals). With the virtual environment activated, run individual examples directly:
+The example scripts under `examples/` connect to a live UID2 operator (`sample_client.py`, `sample_auto_refresh.py`, and `sample_sharing.py` default to `Uid2ClientFactory` — switch those three to `EuidClientFactory` for EUID; `sample_token_generate_refresh.py` uses `Uid2PublisherClient`). Because these scripts read credentials from positional CLI arguments (`sys.argv`), pass non-production/test credentials (and consider disabling shell history). Export `BASE_URL`, `AUTH_KEY`, `SECRET_KEY`, and `AD_TOKEN` (or `RAW_UID`) in your shell, activate the virtual environment, and run individual examples directly:
 
 ```bash
 python3 examples/sample_client.py "$BASE_URL" "$AUTH_KEY" "$SECRET_KEY" "$AD_TOKEN"
