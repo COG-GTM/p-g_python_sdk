@@ -45,7 +45,7 @@ For documentation on usage, see the [UID2 SDK for Python Reference Guide](https:
 
 ### Setup
 
-Create a virtual environment (outside the repository checkout, since `.gitignore` does not ignore local venv directories) and install the SDK in editable mode. Install `"setuptools<81"` alongside it because `uid2_client/request_response_util.py` imports `pkg_resources` at runtime (which is not bundled in Python 3.12+ venvs and was removed in `setuptools >= 81`):
+From the repository root, create a virtual environment (outside the repository checkout, since `.gitignore` does not ignore local venv directories) and install the SDK in editable mode. Install `"setuptools<81"` alongside it because `uid2_client/request_response_util.py` imports `pkg_resources` at runtime (which is not bundled in Python 3.12+ venvs and was removed in `setuptools >= 81`):
 
 ```bash
 python3 -m venv ~/.venv-uid2-dev
@@ -81,7 +81,7 @@ When installing the locally built wheel in a fresh environment (any Python versi
 
 ### Example Usage
 
-The example scripts under `examples/` connect to a live UID2 operator (`sample_client.py`, `sample_auto_refresh.py`, and `sample_sharing.py` default to `Uid2ClientFactory` — switch those three to `EuidClientFactory` for EUID; `sample_token_generate_refresh.py` uses `Uid2PublisherClient`). Because these scripts read credentials from positional CLI arguments (`sys.argv`), pass non-production/test credentials (and consider disabling shell history). Set (without exporting) shell variables `BASE_URL`, `AUTH_KEY`, `SECRET_KEY`, and `AD_TOKEN` (or `RAW_UID`), activate the virtual environment, and run individual examples directly:
+The example scripts under `examples/` connect to a live UID2 operator (`sample_client.py`, `sample_auto_refresh.py`, and `sample_sharing.py` default to `Uid2ClientFactory` — switch those three to `EuidClientFactory` for EUID; `sample_token_generate_refresh.py` uses `Uid2PublisherClient`). Because these scripts read credentials from positional CLI arguments (`sys.argv`), pass non-production/test credentials (and consider disabling shell history). Set (without exporting) shell variables `BASE_URL` (use an `https://` operator URL), `AUTH_KEY`, `SECRET_KEY`, and `AD_TOKEN` (or `RAW_UID`), activate the virtual environment, and run individual examples directly:
 
 ```bash
 python3 examples/sample_client.py "$BASE_URL" "$AUTH_KEY" "$SECRET_KEY" "$AD_TOKEN"
