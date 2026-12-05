@@ -67,11 +67,7 @@ PYTHONPATH=.:tests python3 -m unittest \
   tests/test_sharing.py
 ```
 
-`tests/test_publisher_client.py` runs live integration tests against UID2/EUID endpoints and fails unless `UID2_BASE_URL`, `UID2_API_KEY`, `UID2_SECRET_KEY`, `EUID_BASE_URL`, `EUID_API_KEY`, and `EUID_SECRET_KEY` are set in the environment:
-
-```bash
-PYTHONPATH=.:tests python3 -m unittest tests/test_publisher_client.py
-```
+`tests/test_publisher_client.py` is excluded above because it runs live integration tests requiring `UID2_BASE_URL`, `UID2_API_KEY`, `UID2_SECRET_KEY`, `EUID_BASE_URL`, `EUID_API_KEY`, and `EUID_SECRET_KEY`. Avoid running it with real or production credentials: its `setUpClass` prints those environment variables to stdout, and `test_integration_bad_requests` sends `UID2_API_KEY` to `https://www.something.com`.
 
 ### Build a wheel
 
@@ -81,15 +77,17 @@ Build a distribution wheel into `dist/`:
 pip wheel --no-deps -w dist .
 ```
 
+When installing the locally built wheel in a fresh Python 3.12+ environment, also install `"setuptools<81"` (required by `pkg_resources` in `uid2_client/request_response_util.py`).
+
 ### Example Usage
 
-The example scripts under `examples/` connect to a live UID2/EUID operator and require valid credentials (`BASE_URL`, `AUTH_KEY`, `SECRET_KEY`, and a valid `AD_TOKEN` or `RAW_UID`). With the virtual environment activated, run individual examples directly:
+The example scripts under `examples/` connect to a live UID2 operator (they default to `Uid2ClientFactory` / `Uid2PublisherClient`; for EUID, switch to `EuidClientFactory` in the script). Because these scripts read credentials from positional CLI arguments (`sys.argv`), pass non-production/test credentials (and consider disabling shell history or passing variables rather than literals). With the virtual environment activated, run individual examples directly:
 
 ```bash
-python3 examples/sample_client.py "<BASE_URL>" "<AUTH_KEY>" "<SECRET_KEY>" "<AD_TOKEN>"
-python3 examples/sample_auto_refresh.py "<BASE_URL>" "<AUTH_KEY>" "<SECRET_KEY>" "<AD_TOKEN>"
-python3 examples/sample_sharing.py "<BASE_URL>" "<AUTH_KEY>" "<SECRET_KEY>" "<RAW_UID>"
-python3 examples/sample_token_generate_refresh.py "<BASE_URL>" "<AUTH_KEY>" "<SECRET_KEY>"
+python3 examples/sample_client.py "$BASE_URL" "$AUTH_KEY" "$SECRET_KEY" "$AD_TOKEN"
+python3 examples/sample_auto_refresh.py "$BASE_URL" "$AUTH_KEY" "$SECRET_KEY" "$AD_TOKEN"
+python3 examples/sample_sharing.py "$BASE_URL" "$AUTH_KEY" "$SECRET_KEY" "$RAW_UID"
+python3 examples/sample_token_generate_refresh.py "$BASE_URL" "$AUTH_KEY" "$SECRET_KEY"
 ```
 
 ## History
